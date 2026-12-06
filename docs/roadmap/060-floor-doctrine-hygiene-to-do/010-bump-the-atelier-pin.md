@@ -71,3 +71,8 @@
       `docs/MODEL-ECONOMICS.md` drops "One task per session" for the house's "Stay
       in one line of work". **Verified:** `pins.py` reads `current` and
       `✓ identical`; `pins.py --floor --child .` exits 0.
+      review: not warranted — the copy's one question (is it word for word?) is
+      answered by `pins.py --floor`, and the floor's `visibility` check covers the
+      new key; the text beneath the block changed by two sentences, each logged
+      here and on `060/100`. Whether a verbatim re-stamp earns a pass at all is
+      still the question put to the principal on the `2a6d7a4` bump.

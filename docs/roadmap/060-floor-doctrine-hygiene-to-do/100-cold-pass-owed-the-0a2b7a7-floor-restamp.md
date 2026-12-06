@@ -51,3 +51,14 @@
         machine. FS1, FS2, FS5, FS6 (Mike's) and FS4, FS7, FS8 stay open. Note for
         FS1: since the `2a6d7a4` bump, `pins.py` compares a child's floor copy with
         the canonical region, so the "by hand" instruction has a tool.
+      - **Note 2026-12-06 (the `b2736be1` bump, a fleet health sweep):** that
+        bump's brief had the session correct any text beneath the block the
+        delta made false. "`stampscan` is not wired for children yet" was false
+        (warn-only in child CI since 2026-11-27), so the FS1 bullet now reads
+        "check the copy … with atelier's `pins.py --floor --child .`". That is
+        close to FS1's recommended fix (keep the instruction, drop the reason),
+        but it was made for the brief, not as Mike's ruling. FS1 stays his to
+        confirm or overrule. FS2's gap (the `../atelier` drift path fails from a
+        worktree) is now closed by the house's floor text: the re-stamped drift
+        check finds atelier through `hooks.atelierTools`. FS2 stays open for him
+        to close. FS5, FS6, FS4, FS7 and FS8 are untouched.
