@@ -1,5 +1,5 @@
 <!-- stamp:begin source=docs/method/PROPAGATION.md region=floor -->
-## Doctrine — inherited from atelier (pinned `atelier@2a6d7a4`)
+## Doctrine — inherited from atelier (pinned `atelier@b2736be1`)
 
 This repo works by the atelier operating model. The safety floor here is
 **inlined so it binds even if atelier is never read**; all richer doctrine lives
@@ -33,8 +33,8 @@ in atelier and is read on demand — never wholesale.
   `AskUserQuestion`), never buried in prose; with no device (a non-interactive
   run, a scheduled batch, a harness without one) the same content goes in
   prose. The account must have *reached* the principal before the choice is
-  put — always as a finished message of its own, ahead of the device, in every
-  view (one extra turn) — and the device carries only the choice; never trim
+  put — always written out as text first, then the device carries the choice
+  alone, in the same turn; never end the turn between them — and never trim
   the account to fit. Give the real options, each with its pros, cons,
   impacts, risks, costs and any other consideration that bears on the choice,
   plus **a recommendation** with its reasoning shown. Every fact in the ask is
@@ -83,29 +83,34 @@ in atelier and is read on demand — never wholesale.
   problem by its class only: atelier is public and a push cannot be retracted,
   so a private repo never names itself or its contents (hosts, clients,
   secrets) on the branch, PR title, commit subject, PR body or item. Filing
-  without harming the parent: name the branch for the report, say it is a
-  hand-up in the first line, open the PR before you stop, and touch nothing but
-  your own item. (`PROPAGATION.md` § *Pointing up*.)
+  without harming the parent: name the branch `report-` plus a subject and
+  the time as HHMM (no repo token, never `handup-`), say it is a hand-up in the
+  first line, open the PR before you stop, and touch nothing but your own item.
+  (`PROPAGATION.md` § *Pointing up*.)
 - **Source & drift:** canonical doctrine is `../atelier/docs/method/`. At
-  session start run `git -C "../atelier" fetch -q && git -C
-  "../atelier" log --oneline 2a6d7a4..origin/main` — the parent's published
-  mainline (its remote is assumed to be `origin`), never whatever branch its
-  checkout is parked on. A fetch error is *no result*, not *no drift*; any
-  output means the house doctrine moved — read it, then bump the pin above
-  deliberately.
-- **Estate resources — point up, don't re-derive:** providers & account plans,
+  session start run `A="${ATELIER_TOOLS:-$(git config hooks.atelierTools)}/..";
+  git -C "$A" fetch -q && git -C "$A" log --oneline b2736be1..origin/main` — the
+  parent's published mainline (its remote is assumed to be `origin`), never
+  whatever branch its checkout is parked on. The path comes from the hooks'
+  tools setting, never `../`, so it resolves from a worktree too. A failed
+  command is *no result*, not *no drift*; any output means the house doctrine
+  moved — read it, then bump the pin above deliberately.
+- **Estate resources — one home, the estate root:** providers & account plans,
   financial constraints & plan entitlements, licences, credentials and the
   estate inventory live in the operator's **private estate-root repo**
-  (atelier's private counterpart). Reference it for these; never re-derive
-  them locally or copy its contents down. The **expected toolbox** (which
-  tools to expect, and how to find them) is atelier's: `method/TOOLBOX.md`.
-  The root is a private repo like any other: it may be named, and in a
-  public tree what it holds and its condition go by type only
-  (`RECORD.md` § *The record is public*).
+  (atelier's private counterpart) and nowhere else. Every other repo reads them
+  there, never re-derives them or copies the root's contents down, and writes a
+  fact of this kind it learns (an invoice, a mail, a provider's page, the
+  principal's word; never a secret's value) up to the root with its source and
+  date; where the root cannot be reached, it holds the fact in its own record
+  marked owed to the root. The **expected toolbox** (which tools to expect, and
+  how to find them) is atelier's: `method/TOOLBOX.md`. The root is a private
+  repo like any other: it may be named, and in a public tree what it holds and
+  its condition go by type only (`RECORD.md` § *The record is public*).
 - **This repo's visibility:** **PUBLIC** since 2026-07-29 (owner's explicit
   instruction, after the [ADR 0009](docs/decisions/0009-publish-safety-review.md)
-  publish-safety review). Verify:
-  `gh repo view mike548141/rpi --json visibility`.
+  publish-safety review).
+  Verify: `gh repo view mike548141/rpi --json visibility`.
 <!-- stamp:end -->
 
 **Beneath the floor — this repo's own additions** (the block above is atelier's
@@ -126,9 +131,9 @@ goes up to atelier, never out — `PROPAGATION.md` § *Pointing up*):
   parent owns (`PROPAGATION.md` § *Who is a child*), and it goes false the day
   the parent closes the gap, silently. Point at the parent's section instead.
   (Mike's ruling, 2026-10-27, on RB1 of `060/090`.)
-- **Pin bumps re-stamp the floor verbatim** and diff the copy against the
-  canonical region at the new SHA by hand, because `stampscan` is not wired for
-  children yet. Record each bump on board item `060/010`.
+- **Pin bumps re-stamp the floor verbatim** and check the copy against the
+  canonical region at the new pin with atelier's `pins.py --floor --child .`
+  (exit 0 = word for word). Record each bump on board item `060/010`.
 
 ---
 

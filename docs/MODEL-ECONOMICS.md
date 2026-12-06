@@ -34,8 +34,10 @@ Cache reads ≈ 0.1× input price; cache writes ≈ 1.25× (5-minute TTL).
 
 ## Session hygiene (both models)
 
-1. **One task per session.** Context is resent (cached) each turn; a pivoted session drags the old task's
-   tokens along. Wrap up (write the session file in `docs/sessions/`), start fresh.
+1. **Stay in one line of work; an unrelated pivot earns a fresh session.** Context
+   is resent (cached) each turn; a pivoted session drags the old task's tokens
+   along, but several related tasks in one session is the expected case. On a
+   pivot, wrap up (write the session file in `docs/sessions/`) and start fresh.
 2. **Never switch model mid-session.** The prompt cache is per-model — a switch re-processes the whole context
    at full input price and loses thinking continuity. Switch at session boundaries.
 3. **Cache TTL is 5 minutes.** During active work, gaps longer than that re-write the cache (full input

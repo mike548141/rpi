@@ -48,3 +48,26 @@
       word for word?) is now answered by a tool, and whether a verbatim re-stamp
       still earns a Fable pass is put to the principal in the sweep's report rather
       than decided here.
+    - **2026-12-06**: `2a6d7a4` → `b2736be1` — 935 atelier commits. Done by a
+      headless Opus 5.5 session dispatched by a fleet health sweep (orchestrator
+      session `5ceec9c9-eac7-4d35-aa68-e121417128cf`). **Read in full:** the
+      `docs/method/PROPAGATION.md` diff `2a6d7a4..b2736be1` (178 lines), which <!-- pathscan:allow:missing-path: atelier-relative path, a sibling repo -->
+      holds the `floor` region. **Taken from a digest, not read line by line:**
+      the rest of the `docs/method` and template delta to `b545548`, written by a
+      read-only atelier session that read every hunk except the census records;
+      `git diff --stat b545548..b2736be1` over `docs/method`, the templates and
+      `tools` is empty, so the digest covers the whole bump. The floor is
+      re-stamped word for word from the region at `b2736be1`. What moved in it:
+      the `<owner/repo>` slot became `<visibility check>`, filled with the same
+      `gh repo view` line; *Asking* now puts the account as text and the choice on
+      the device in the same turn; a hand-up branch is `report-<subject>-<HHMM>`;
+      the drift check finds atelier through `hooks.atelierTools`, so it runs from a
+      worktree; *Estate resources* says facts learned elsewhere go up to the root.
+      The old block held no local history, so nothing moved out of it. Beneath the
+      block: the bump line now names `pins.py --floor` (stampscan's "not wired for
+      children" stopped being true on 2026-11-27); `.atelier-floor.json` declares
+      `"visibility": "public"`, so the floor checks it against GitHub and the
+      public-only personal-data scan is in scope (its finding is `060/120`);
+      `docs/MODEL-ECONOMICS.md` drops "One task per session" for the house's "Stay
+      in one line of work". **Verified:** `pins.py` reads `current` and
+      `✓ identical`; `pins.py --floor --child .` exits 0.
