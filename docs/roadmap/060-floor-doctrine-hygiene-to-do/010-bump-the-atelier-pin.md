@@ -76,3 +76,22 @@
       new key; the text beneath the block changed by two sentences, each logged
       here and on `060/100`. Whether a verbatim re-stamp earns a pass at all is
       still the question put to the principal on the `2a6d7a4` bump.
+    - **2026-12-11**: `b2736be1` → `903991f0`: 51 atelier commits. Done by a
+      headless Opus 5.5 session dispatched by a fleet health sweep (orchestrator
+      session `e2724741-ba30-48b8-8037-2ab328f7a281`). **Read in full:**
+      `git diff b2736be1 903991f0 -- docs/method/PROPAGATION.md`, which is
+      empty: the `floor` region, and the whole file, did not move. **Taken
+      from a digest, not read line by line:** the rest of the delta to
+      `eef26cc` (written by a read-only atelier session that read every
+      doctrine and template hunk; no change to the templates, `floor.yml`, the
+      floor registry or the sample hooks), and the two commits past it, whose
+      subjects show a review brief and a session record (no doctrine). The
+      copy is byte-identical; only the pin and the drift-check SHA changed.
+      Beneath the block, the digest's stale-restatement greps (CI waits by
+      `gh run list -c` or `timeout`, the background-polling line, cut-file
+      cites, the retired session index, seal and instrument-count wording)
+      find nothing live; `docs/SESSIONS*.md` and `docs/ROADMAP-DONE.md` are
+      already gone. **Verified:** `pins.py` reads `current` and `✓ identical`;
+      `pins.py --floor --child .` exits 0; `floor.py --plane ci` exits 0.
+      review: not warranted, for the same reason as the 2026-12-06 bump: the
+      copy is checked word for word by `pins.py --floor`.
