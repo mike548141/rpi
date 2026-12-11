@@ -3,7 +3,7 @@
       (atelier board `320/010`): *"The declared per repo option but we make
       those repos add them by putting the work on their boards"*.
       This repo keeps its code under `src/rpi_sdinfo/`, and prose naturally names
-      modules relative to it (`sub/module.py`). `pathscan` resolves only from
+      modules relative to it (`sub/module.py`). `pathscan` resolves only from <!-- pathscan:allow:missing-path: an illustrative path, not a file -->
       the repo root, the file's own folder and `docs/`, so those references
       show as missing — false warnings. Atelier is adding a per-repo list of
       extra resolution roots in `.atelier-floor.json`.

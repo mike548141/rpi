@@ -4,7 +4,7 @@
       false**, and is corrected here rather than quietly replaced, because it is precisely what kept the file
       unexamined: 69 lines, **zero references pointing up**, self-described as *"Adapted from the sibling
       `ros`/`tiki` policy"* — a copy of a copy, and the sibling it came from carries the same defects.
-      Mike ruled the governing rule 2026-08-09 (atelier `docs/method/PROPAGATION.md` § *Who is a child, and what a
+      Mike ruled the governing rule 2026-08-09 (atelier `docs/method/PROPAGATION.md` § *Who is a child, and what a <!-- pathscan:allow:missing-path: atelier-relative path, a sibling repo -->
       child may hold*): a child may **add** freely, may **never repeat** doctrine the parent owns, and may **never
       conflict** with it absent a specific principal ruling recorded here. Two of these are conflicts, not repeats:
       - **The two-pool billing table** (`Plan-included` vs `Usage-billed`, Fable 5 pinned to usage-billed "real
@@ -20,9 +20,9 @@
       misled a session into arguing from a falsified fact"*. That sibling has since been trimmed to repo-local
       facts and is the worked recipe. **Fix:** keep only what atelier cannot hold — this repo's own measured read
       path, its own applications, and the no-live-hardware review caveat, which is genuinely repo-local and worth
-      keeping — and replace every restated rule with a pointer to atelier `docs/method/ECONOMICS.md` read at the
+      keeping — and replace every restated rule with a pointer to atelier `docs/method/ECONOMICS.md` read at the <!-- pathscan:allow:missing-path: atelier-relative path, a sibling repo -->
       pin. Delete the billing table and the role mapping outright rather than correcting them: a corrected copy is
-      still a copy, and drifts again at the next provider move. Do the `→ docs/ECONOMICS.md` rename in the same
+      still a copy, and drifts again at the next provider move. Do the `→ docs/ECONOMICS.md` rename in the same <!-- pathscan:allow:missing-path: the rename target this item proposes, not yet made -->
       pass (atelier renamed its own in `b639513`), so the link churn is paid once.
     - **2026-10-26 (pin bump to `0a2b7a7`)**: the parent moved again and widened the conflict. `ECONOMICS.md` now
       carries the principal's 2026-09-19 rule, *"the cheapest model that can do a good job is the one that should be

@@ -8,7 +8,7 @@ For a security-adjacent tool, a downstream user should be able to prove that the
 downloaded were built by *this* repository's release workflow from *this* tagged commit, and were not tampered
 with afterwards. That means signing the artefacts with verifiable provenance.
 
-The release job already builds `dist/*.tar.gz`, `dist/*.whl` and `dist/rpi-sdinfo.cdx.json` (ADR 0005) and
+The release job already builds `dist/*.tar.gz`, `dist/*.whl` and `dist/rpi-sdinfo.cdx.json` (ADR 0005) and <!-- pathscan:allow:missing-path: a release-build artefact, generated into dist/ and never tracked -->
 publishes them to a GitHub Release. Signing must bolt onto that job without pulling a long-lived private key
 into the repo (a key we would then have to store, rotate and worry about leaking) and — to stay honest to
 ADR 0001 — without adding any runtime dependency. It runs only in CI/at release time, so a *build-time* tool is

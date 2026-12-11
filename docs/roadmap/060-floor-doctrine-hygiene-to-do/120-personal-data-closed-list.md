@@ -19,7 +19,7 @@
       company become public" as a residual risk the owner accepts on the flip.
       Whether that counts as the grant, or the grant needs his own words, is
       his call. A session never writes an entry on its own judgement.
-    - **Shape:** atelier's own `docs/PERSONAL-DATA.md` (`## PDn — title`, then
+    - **Shape:** atelier's own `docs/PERSONAL-DATA.md` (`## PDn — title`, then <!-- pathscan:allow:missing-path: atelier's own file of that name, a sibling repo -->
       `Data`, `Why held`, `Granted by`, `May stand in`).
     - **Done when** the list exists with Mike's grants and `pdlistscan`
       reports 0 findings on the CI plane.
