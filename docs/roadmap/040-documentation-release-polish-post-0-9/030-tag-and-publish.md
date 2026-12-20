@@ -28,7 +28,7 @@
       is gated on the Pi run (`010/010`). Once the number is chosen, the
       prep is mechanical and a session can do it without asking again:
       bump `__version__` and the man page's `.TH`, move `[Unreleased]` into
-      a dated section, fix the foot links (and decide whether to tag the
-      historical `v0.9.0`/`v0.9.1` commits or drop those links). Then the tag
-      push and PyPI stay your call, as above.
+      a dated section, and repoint the foot links at the new tag (the old
+      `v0.9.0` link names a tag that was never pushed). Then the tag push and
+      PyPI stay your call, as above.
 
