@@ -7,6 +7,14 @@ All notable changes to rpi-sdinfo are recorded here. The format loosely follows
 ## [Unreleased]
 
 ### Security
+- **Workflow actions pinned to commit SHAs; Dependabot keeps them fresh** (board `050/010`). Every third-party
+  `uses:` in `ci.yml` and `release.yml` now names a full commit SHA, its release tag in a trailing comment
+  (`actions/checkout` v4.4.0, `actions/setup-python` v5.6.0, `actions/attest-build-provenance` v2.4.0,
+  `actions/upload-artifact` v4.6.2, `softprops/action-gh-release` v2.6.2). Each SHA is the commit the major tag
+  pointed at on 2026-12-20, read by two independent lookups that agreed in full, so behaviour is unchanged. A tag
+  can be moved to other code and a SHA cannot. That matters most in the release job, which holds the credentials
+  that sign the provenance attestations. `.github/dependabot.yml` proposes weekly grouped bumps for the
+  `github-actions` ecosystem. The floor's call to atelier's reusable workflow stays at `@main` on purpose (ADR 0008).
 - **Publish-safety review — verdict SAFE TO PUBLISH** ([ADR 0009](docs/decisions/0009-publish-safety-review.md)).
   The six-gate check this repo must pass before its visibility can be flipped, run as the pilot for the wider
   three-repo push. Evidence, not assurances: **leakscan 11 → 0** (all 11 triaged as false positives — the author

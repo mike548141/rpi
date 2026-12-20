@@ -1,0 +1,21 @@
+# Keeps the SHA-pinned actions in .github/workflows fresh (board 050/010). Each
+# `uses:` is pinned to a full commit SHA, its release tag in a trailing comment.
+# Dependabot updates both together in a PR, which CI and the floor check before
+# anything merges.
+#
+# Only the github-actions ecosystem: the package has zero runtime dependencies.
+# Its one dev tool, ruff, is installed by CI from PyPI unpinned; pinning that is
+# outside this file.
+#
+# The floor workflow calls atelier's reusable floor.yml at @main on purpose: the
+# house's scanners float so a new check reaches this repo with no edit here
+# (ADR 0008). Dependabot leaves a branch ref alone, so that line is not touched.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions:
+        patterns: ["*"]
