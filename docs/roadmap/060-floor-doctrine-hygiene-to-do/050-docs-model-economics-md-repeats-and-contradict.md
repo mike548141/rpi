@@ -1,4 +1,4 @@
-- [~] 🚩 **`docs/MODEL-ECONOMICS.md` repeats and CONTRADICTS house doctrine.**
+- [x] 🚩 **`docs/MODEL-ECONOMICS.md` repeats and CONTRADICTS house doctrine.**
       Queued 2026-08-09 from atelier's estate-wide duplication audit. This item previously read *"this repo's file is its own document, not a
       doctrine pointer, so nothing is stale"*, and treated the question as a cosmetic rename. **That claim was
       false**, and is corrected here rather than quietly replaced, because it is precisely what kept the file
@@ -31,3 +31,22 @@
       one. The fix above is unchanged: delete it, and point up.
     - **Claimed 2026-12-20-1506 UTC** (claimed 2026-12-20-1506, wt: detached worktree `work-rpi-1-1502`), headless
       work run, session `e57c639e-2c45-419d-865e-6cdc06f7cff6`.
+    - **2026-12-20, done** (same session as the claim). The file is now
+      [`docs/ECONOMICS.md`](../../ECONOMICS.md), renamed and rewritten as the
+      item's fix asked. **Deleted outright:** the two-pool billing table, the
+      price table, the model names, the fixed build/review role mapping, the
+      restated session-hygiene list, the 5-minute cache TTL and the
+      rules-of-thumb section. Every one is a plan fact or a house rule, now
+      reached by a pointer to atelier `docs/method/ECONOMICS.md` (read at
+      `c8ad7c62`, in the sections the old file restated: *Match the model to
+      the job*, *Session hygiene*, the person-local foot). **Kept, as
+      repo-local:** where review pays most here (the Linux path no dev box or
+      CI runner can execute), now deferring to `REVIEW.md` on when a review is
+      owed rather than saying review is "available, not mandated"; and the
+      every-session read path, re-measured 2026-12-20 (~8k tokens of repo
+      docs), with its history. Links updated in `CLAUDE.md` and
+      `docs/roadmap/README.md`; records and reviews that cite the old name
+      keep it, as history. The new file is wrapped to 85 columns, so
+      `wrapscan` drops from 98 lines to 79 (`060/110`).
+      review: not warranted — the change deletes restated doctrine and points
+      up; the one claim it keeps was already on the board as repo-local.

@@ -34,7 +34,7 @@ Companion docs (grep on demand, never load whole):
   rests on evidence (e.g. why a fake is *not* inferred from TRAN_SPEED).
 - [`docs/ARCHITECTURE.md`](../ARCHITECTURE.md) — the gather→compute→render shape and the two fake-detection
   strategies.
-- [`docs/MODEL-ECONOMICS.md`](../MODEL-ECONOMICS.md) — which model does what, and session/token hygiene.
+- [`docs/ECONOMICS.md`](../ECONOMICS.md) — the repo-local economics facts; the rules are atelier's `ECONOMICS.md`.
 - [`CHANGELOG.md`](../../CHANGELOG.md) — user-facing change history.
 
 Done through 0.9 (packaging, native benchmark, capacity sweep, CSD decode + cross-checks, SQLite history, latency

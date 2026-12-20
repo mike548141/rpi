@@ -31,7 +31,7 @@
     - **Delta:** the commits landing `docs/roadmap/` + `docs/ROADMAP.md`, the deletion of the root `ROADMAP.md`,
       the reference updates in [`CLAUDE.md`](../../../CLAUDE.md), [`README.md`](../../../README.md),
       [`CONTRIBUTING.md`](../../../CONTRIBUTING.md), [`docs/ARCHITECTURE.md`](../../ARCHITECTURE.md) and
-      [`docs/MODEL-ECONOMICS.md`](../../MODEL-ECONOMICS.md), and the freeze note on
+      `docs/MODEL-ECONOMICS.md` (renamed [`docs/ECONOMICS.md`](../../ECONOMICS.md) on 2026-12-20, `060/050`), and the freeze note on
       [`docs/roadmap/990-done-before-the-split/README.md`](../990-done-before-the-split/README.md).
     - **Intent record:** the 2026-08-17 session record, [`docs/sessions/2026-08-17-0555-board-split.md`](../../sessions/2026-08-17-0555-board-split.md), and the item
       above.

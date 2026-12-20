@@ -178,7 +178,8 @@ detection** (capacity fraud + CID/CSD metadata contradictions); everything else 
   over [docs/roadmap/](docs/roadmap/) (one file per item); frozen pre-split detail in
   [docs/roadmap/990-done-before-the-split/README.md](docs/roadmap/990-done-before-the-split/README.md).
 - **Design shape & decisions:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) + [docs/decisions/](docs/decisions/).
-- **Model choice & token/session hygiene:** [docs/MODEL-ECONOMICS.md](docs/MODEL-ECONOMICS.md).
+- **Model choice & token/session hygiene:** atelier `docs/method/ECONOMICS.md`; only the repo-local facts
+  (where review pays here, the measured read path) are in [docs/ECONOMICS.md](docs/ECONOMICS.md).
 - **History of changes:** [CHANGELOG.md](CHANGELOG.md). **Contributor rules:** [CONTRIBUTING.md](CONTRIBUTING.md).
 - **SD card domain knowledge** (CID/CSD, class symbols, fakes): [SD_CARDS.md](SD_CARDS.md).
 

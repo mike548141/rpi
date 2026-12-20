@@ -107,7 +107,9 @@
       line by line:** the `docs/method/` hunks of `RECORD.md`, `PRINCIPLES.md`,
       `TOOLBOX.md`, `README.md`, `DATA-PROTECTION.md`, `CONCURRENCY.md` and
       `GUARDS.md`. Nothing in them is restated in this repo's text beneath the
-      block. `ECONOMICS.md` was read in full for `060/050`. atelier's reusable
+      block. `ECONOMICS.md` was read for `060/050` in the sections that file
+      restated (*Match the model to the job*, *Session hygiene*, the foot),
+      not every line. atelier's reusable
       `floor.yml` changed too (the pin is resolved as a whole commit, and a ref
       named like the pin is refused). This repo calls it at `@main`, so the
       change arrives with no edit here. **Verified:** `pins.py` reads `current`

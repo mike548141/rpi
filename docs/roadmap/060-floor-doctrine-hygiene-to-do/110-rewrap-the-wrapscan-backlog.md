@@ -3,7 +3,7 @@
       new writing, history exempt). Do **not** mass-rewrap in one pass. Take a
       file whenever it is open for other work.
       - **The backlog: 108 flagged lines.** `docs/ARCHITECTURE.md` 41,
-        `docs/MODEL-ECONOMICS.md` 27, `docs/roadmap/README.md` 8, the `050`
+        `MODEL-ECONOMICS.md` 27, `docs/roadmap/README.md` 8, the `050`
         narrative 5, and one first line in each of 27 board items.
         `MODEL-ECONOMICS.md` is due for a rewrite on `060/050`, so leave it
         to that.
