@@ -1,4 +1,4 @@
-- [ ] **Declare this repo's `pathscan` source root once atelier ships the
+- [~] **Declare this repo's `pathscan` source root once atelier ships the
       setting** — queued here from atelier on Mike's ruling, 2026-09-19
       (atelier board `320/010`): *"The declared per repo option but we make
       those repos add them by putting the work on their boards"*.
@@ -12,3 +12,5 @@
       record the before/after warning counts in this item.
       Atelier is also weighing whether `pathscan` should block rather than warn
       (`320/310`), so clearing this repo's residue first matters.
+    - **Claimed 2026-12-20-1517 UTC** (claimed 2026-12-20-1517, wt: detached worktree
+      `work-rpi-1-1502`), session `e57c639e-2c45-419d-865e-6cdc06f7cff6`.

@@ -1,4 +1,4 @@
-- [ ] 🎯 **Board-split cold-pass follow-ups — RB1–RB12, five of them Mike's rulings.** Consolidated from the
+- [~] 🎯 **Board-split cold-pass follow-ups — RB1–RB12, five of them Mike's rulings.** Consolidated from the
       verdict on [`060/070`](070-cold-pass-queued-on-the-board-split.md) (2026-10-17 2113 UTC, PASS-WITH-FINDINGS,
       0 MAJOR, 12 MINOR; full text and counselled fixes in
       [`docs/reviews/2026-10-03-1151-board-split-cold.md`](../../reviews/2026-10-03-1151-board-split-cold.md)).
@@ -63,3 +63,5 @@
       own commits and the two before it) publishes account-limit events — mild, and exactly the class that ruling
       asks Mike to decide.
       review: not warranted — a follow-ups item consolidating a landed verdict; the verdict is the review.
+    - **Claimed 2026-12-20-1517 UTC** (claimed 2026-12-20-1517, wt: detached worktree
+      `work-rpi-1-1502`), session `e57c639e-2c45-419d-865e-6cdc06f7cff6`.
