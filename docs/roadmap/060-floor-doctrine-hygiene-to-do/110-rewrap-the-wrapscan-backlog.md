@@ -1,4 +1,4 @@
-- [ ] **Rewrap the wrapscan backlog to 85 columns — a cheap tidy, a few files
+- [~] **Rewrap the wrapscan backlog to 85 columns — a cheap tidy, a few files
       at a time.** Queued 2026-10-27 from Mike's ruling on `060/030` (85 for
       new writing, history exempt). Do **not** mass-rewrap in one pass. Take a
       file whenever it is open for other work.
@@ -17,3 +17,5 @@
         6 columns, as if they were code (RB8 on `060/090`). So the board is
         checked on first lines only. Widening either is a scope choice to
         put to Mike, not part of this tidy.
+    - **Claimed 2026-12-20-1512 UTC** (claimed 2026-12-20-1512, wt: detached worktree
+      `work-rpi-1-1502`), session `e57c639e-2c45-419d-865e-6cdc06f7cff6`.
