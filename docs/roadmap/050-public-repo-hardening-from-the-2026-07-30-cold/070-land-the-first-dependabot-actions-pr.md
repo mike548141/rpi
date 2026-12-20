@@ -1,0 +1,14 @@
+- [ ] **Land Dependabot's first actions PR (#1), five major bumps.** Queued
+      2026-12-20 by the run that closed `050/010`. Dependabot's first run
+      proposes `actions/checkout` 4.4.0 → 7.0.1, `actions/setup-python` 5.6.0
+      → 7.1.0, `actions/attest-build-provenance` 2.4.0 → 4.2.2,
+      `actions/upload-artifact` 4.6.2 → 7.0.2 and
+      `softprops/action-gh-release` 2.6.2 → 3.0.6, SHA-pinned. CI's full
+      matrix and the floor are green on it. **Why not merged on sight:** two
+      of the five sit in the release job's signing and publishing steps, which
+      run only on a tag push, so CI and a dry run never execute them. **Done
+      when** each major's breaking changes are read against how
+      `release.yml` uses it (inputs, outputs such as `bundle-path`, runner
+      Node version), any needed edit is made on the PR's branch, a
+      `workflow_dispatch` dry run on the PR's head is green, and the PR is
+      merged; or it is closed with the reason recorded here.

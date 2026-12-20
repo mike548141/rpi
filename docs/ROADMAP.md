@@ -55,12 +55,12 @@ line, so they overlap Open and Claimed.
 
 *[Narrative](roadmap/050-public-repo-hardening-from-the-2026-07-30-cold/README.md)*
 
-- [ ] [Supply-chain: SHA-pin the workflow actions.](roadmap/050-public-repo-hardening-from-the-2026-07-30-cold/010-supply-chain-sha-pin-the-workflow-actions.md)
 - [ ] [Disable the wiki.](roadmap/050-public-repo-hardening-from-the-2026-07-30-cold/020-disable-the-wiki.md)
 - [~] [Trim the local Claude allow-list.](roadmap/050-public-repo-hardening-from-the-2026-07-30-cold/030-trim-the-local-claude-allow-list.md)
 - [ ] [Ruleset on main.](roadmap/050-public-repo-hardening-from-the-2026-07-30-cold/040-ruleset-on-main.md)
 - [ ] [Minor GitHub settings.](roadmap/050-public-repo-hardening-from-the-2026-07-30-cold/050-minor-github-settings.md)
 - [ ] 🎯 [Ruling owed (ADR it): estate context in public docs.](roadmap/050-public-repo-hardening-from-the-2026-07-30-cold/060-ruling-owed-adr-it-estate-context-in-public-do.md)
+- [ ] [Land Dependabot's first actions PR (#1), five major bumps.](roadmap/050-public-repo-hardening-from-the-2026-07-30-cold/070-land-the-first-dependabot-actions-pr.md)
 
 ## Floor & doctrine hygiene (to do)
 
