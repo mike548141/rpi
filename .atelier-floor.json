@@ -6,5 +6,13 @@
     }
   },
   "licence": "Apache-2.0",
-  "visibility": "public"
+  "visibility": "public",
+  "roots": {
+    "pathscan": {
+      "paths": [
+        "src/rpi_sdinfo"
+      ],
+      "why": "package source root (src layout): prose names modules as bench.py or cid_db.py, dropping the src/rpi_sdinfo/ prefix (board 060/080)"
+    }
+  }
 }

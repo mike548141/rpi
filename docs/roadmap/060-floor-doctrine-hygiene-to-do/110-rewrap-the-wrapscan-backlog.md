@@ -26,7 +26,7 @@
       only (`git diff -w --word-diff` shows no word changed, apart from one
       sentence moving past a marker comment). Left: `docs/ARCHITECTURE.md`
       41, and the first lines of 21 board items. What the `review-by` date
-      does, read in atelier `tools/floor.py`'s help for `advisory` at
+      does, read in atelier's floor tool, its help for `advisory`, at
       `c8ad7c62`: a passed date shows **red on the floor line and the fleet
       board**, with the days it has stood, and **blocks nothing**. So
       2026-12-31 makes the debt loud, not the commits fail. The claim is
