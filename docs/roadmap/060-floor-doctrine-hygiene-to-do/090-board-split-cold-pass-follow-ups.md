@@ -1,4 +1,4 @@
-- [ ] 🎯 **Board-split cold-pass follow-ups — RB1–RB12, five of them Mike's rulings.**
+- [~] 🎯 **Board-split cold-pass follow-ups — RB1–RB12, five of them Mike's rulings.**
       Consolidated from the
       verdict on [`060/070`](070-cold-pass-queued-on-the-board-split.md) (2026-10-17 2113 UTC, PASS-WITH-FINDINGS,
       0 MAJOR, 12 MINOR; full text and counselled fixes in
@@ -89,3 +89,5 @@
         `review:` line, pointing at `060/070`.
       - **Still open:** RB10 (cut residuals out of four shipped items; low
         priority, untouched), and Mike's RB6, RB7 and RB11 above.
+    - **Claimed 2026-12-20-1533 UTC** (claimed 2026-12-20-1533, wt: detached worktree
+      `work-rpi-1-1502`), session `e57c639e-2c45-419d-865e-6cdc06f7cff6`.

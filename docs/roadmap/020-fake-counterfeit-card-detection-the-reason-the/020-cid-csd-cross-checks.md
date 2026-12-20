@@ -1,4 +1,4 @@
-- [ ] **CID/CSD cross-checks.** ✅ Shipped in 0.7 (`cross_check()`): flags a Standard-Capacity CSD claiming a
+- [~] **CID/CSD cross-checks.** ✅ Shipped in 0.7 (`cross_check()`): flags a Standard-Capacity CSD claiming a
       high/extended capacity (impossible), a CSD-vs-reported capacity mismatch, and a future manufacturing date.
       ✅ Extended (post-0.9): **structural-validity liar-checks** on the register itself — reserved CSD structure
       version (3), a zero/undefined TRAN_SPEED, empty or missing-mandatory command classes (basic/read/write), and
@@ -37,3 +37,5 @@
         - Build incrementally: first the structured brand-set data model + a neutral "consistent with known brands for
           this maker" **info** finding (zero risk, starts accumulating value); the aggregate score comes later, once
           the table is rich enough for weights to mean anything, and earns its own ADR then.
+    - **Claimed 2026-12-20-1533 UTC** (claimed 2026-12-20-1533, wt: detached worktree
+      `work-rpi-1-1502`), session `e57c639e-2c45-419d-865e-6cdc06f7cff6`.
