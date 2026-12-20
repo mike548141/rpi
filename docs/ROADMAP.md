@@ -18,11 +18,11 @@ line, so they overlap Open and Claimed.
 | [Fake / counterfeit card detection (the reason the tool exists)](roadmap/020-fake-counterfeit-card-detection-the-reason-the/README.md) | 2 | 0 | 0 | 0 |
 | [Data capture & sharing (the "build a public database" idea)](roadmap/030-data-capture-sharing-the-build-a-public-databa/README.md) | 2 | 0 | 1 | 0 |
 | [Documentation & release polish (post-0.9)](roadmap/040-documentation-release-polish-post-0-9/README.md) | 2 | 0 | 1 | 0 |
-| [Public-repo hardening (from the 2026-07-30 cold review)](roadmap/050-public-repo-hardening-from-the-2026-07-30-cold/README.md) | 5 | 1 | 1 | 0 |
+| [Public-repo hardening (from the 2026-07-30 cold review)](roadmap/050-public-repo-hardening-from-the-2026-07-30-cold/README.md) | 6 | 0 | 2 | 0 |
 | [Floor & doctrine hygiene (to do)](roadmap/060-floor-doctrine-hygiene-to-do/README.md) | 6 | 0 | 3 | 0 |
 | [Smaller cleanups](roadmap/070-smaller-cleanups/README.md) | 1 | 0 | 0 | 0 |
 | ✅ [Done before the split](roadmap/990-done-before-the-split/README.md) | 0 | 0 | 0 | 0 |
-| **All sections** | 19 | 1 | 6 | 0 |
+| **All sections** | 20 | 0 | 7 | 0 |
 
 ## Next up (v1.0 blockers)
 
@@ -56,7 +56,7 @@ line, so they overlap Open and Claimed.
 *[Narrative](roadmap/050-public-repo-hardening-from-the-2026-07-30-cold/README.md)*
 
 - [ ] [Disable the wiki.](roadmap/050-public-repo-hardening-from-the-2026-07-30-cold/020-disable-the-wiki.md)
-- [~] [Trim the local Claude allow-list.](roadmap/050-public-repo-hardening-from-the-2026-07-30-cold/030-trim-the-local-claude-allow-list.md)
+- [ ] 🎯 [Trim the local Claude allow-list.](roadmap/050-public-repo-hardening-from-the-2026-07-30-cold/030-trim-the-local-claude-allow-list.md)
 - [ ] [Ruleset on main.](roadmap/050-public-repo-hardening-from-the-2026-07-30-cold/040-ruleset-on-main.md)
 - [ ] [Minor GitHub settings.](roadmap/050-public-repo-hardening-from-the-2026-07-30-cold/050-minor-github-settings.md)
 - [ ] 🎯 [Ruling owed (ADR it): estate context in public docs.](roadmap/050-public-repo-hardening-from-the-2026-07-30-cold/060-ruling-owed-adr-it-estate-context-in-public-do.md)
