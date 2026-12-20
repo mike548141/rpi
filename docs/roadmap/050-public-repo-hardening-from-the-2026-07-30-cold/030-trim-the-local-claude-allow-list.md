@@ -8,7 +8,7 @@
       `.claude/settings.json`, is gitignored, so it exists only in the primary <!-- pathscan:allow:missing-path: gitignored local session policy, deliberately untracked -->
       checkout, which a worktree run may not edit. (2) The item pulls against
       a standing instruction in this repo's `CLAUDE.md`: *"keep
-      `.claude/settings.json`'s Bash allow-list broad … the user is strongly
+      `.claude/settings.json`'s Bash allow-list broad … the user is strongly <!-- pathscan:allow:missing-path: quotes CLAUDE.md on the gitignored local session policy -->
       averse to permission prompts"*. Choosing between the two is the
       principal's call, not a session's.
     - **What the list holds** (read, not changed, 2026-12-20): 56 entries,
