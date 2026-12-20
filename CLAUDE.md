@@ -201,7 +201,7 @@ detection** (capacity fraud + CID/CSD metadata contradictions); everything else 
   `statistics.quantiles`).
 - **Keep docs in sync in the same change** — README, the board item, `docs/rpi-sdinfo.1`, CHANGELOG. A state
   change flips the checkbox **in the item's own file, in the commit that finishes the work**, and rebuilds the
-  index in that same commit: `python3 ../atelier/tools/board.py rebuild --root .` — then stage the item **and**
+  index in that same commit, with the command in `docs/ROADMAP.md`'s own preamble — then stage the item **and**
   the index together. What the `board` floor check catches, and where: atelier `docs/method/CONCURRENCY.md`
   § *On a split board*.
 - **Comments say _why_, not _what_** — platform quirks, SD-spec reasons, non-obvious constraints earn a comment;

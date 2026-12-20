@@ -16,9 +16,16 @@ low barrier to hacking on it.
 - **Target Python 3.6+.** Avoid features newer than 3.6 (for instance, the benchmark's
   percentile helper is hand-rolled rather than using `statistics.quantiles`).
 - **Keep the docs in sync.** A change that alters behaviour should update `README.md`,
-  the matching board item under `docs/roadmap/` (rebuild `docs/ROADMAP.md` with
-  `python3 ../atelier/tools/board.py rebuild --root .`), the man page (`docs/rpi-sdinfo.1`) and `CHANGELOG.md` in the same commit.
-  If you change the CLI surface, the man-page update is not optional.
+  the matching board item under `docs/roadmap/`, the man page (`docs/rpi-sdinfo.1`)
+  and `CHANGELOG.md` in the same commit. If you change the CLI surface, the man-page
+  update is not optional.
+- **The board index is generated.** `docs/ROADMAP.md` is built from the item files by
+  the board tool of [atelier](https://github.com/mike548141/atelier), the public repo
+  that holds the working rules this one follows. CI's `floor` check fails a change
+  that edits an item without rebuilding the index. To rebuild it yourself, clone
+  atelier beside this repo (`git clone https://github.com/mike548141/atelier ../atelier`)
+  and run the command in the index's own preamble with `ATELIER_TOOLS=../atelier/tools`
+  set. Or edit the item only and say so in the PR; the maintainer rebuilds the index.
 - **Comments say _why_, not _what_.** Platform quirks, SD-spec reasoning and non-obvious
   constraints earn a comment; restating the code does not. `#!#` marks a TODO (more `#`
   after it = higher priority).

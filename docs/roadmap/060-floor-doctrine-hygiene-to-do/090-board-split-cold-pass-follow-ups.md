@@ -1,4 +1,5 @@
-- [~] 🎯 **Board-split cold-pass follow-ups — RB1–RB12, five of them Mike's rulings.** Consolidated from the
+- [ ] 🎯 **Board-split cold-pass follow-ups — RB1–RB12, five of them Mike's rulings.**
+      Consolidated from the
       verdict on [`060/070`](070-cold-pass-queued-on-the-board-split.md) (2026-10-17 2113 UTC, PASS-WITH-FINDINGS,
       0 MAJOR, 12 MINOR; full text and counselled fixes in
       [`docs/reviews/2026-10-03-1151-board-split-cold.md`](../../reviews/2026-10-03-1151-board-split-cold.md)).
@@ -63,5 +64,28 @@
       own commits and the two before it) publishes account-limit events — mild, and exactly the class that ruling
       asks Mike to decide.
       review: not warranted — a follow-ups item consolidating a landed verdict; the verdict is the review.
-    - **Claimed 2026-12-20-1517 UTC** (claimed 2026-12-20-1517, wt: detached worktree
-      `work-rpi-1-1502`), session `e57c639e-2c45-419d-865e-6cdc06f7cff6`.
+    - **2026-12-20: six backlog findings re-driven** (work run, session
+      `e57c639e-2c45-419d-865e-6cdc06f7cff6`). Each is `[fixed]` here:
+      - **RB3 `[fixed]`:** the measured figures are on `060/060`. The
+        sibling-path findings were already marked (the 2026-12-11 sweep), so
+        pathscan reads 1 finding today, `060/120`'s title.
+      - **RB4 `[fixed]`, differently from the counsel:** the file is *not*
+        inert any more. Removed for a test, pathscan rose 1 → 2: the index
+        repeats `060/120`'s title finding. So it is kept, and its stale
+        rationale is rewritten to that reason, with the condition for
+        deleting it.
+      - **RB5 `[fixed]`:** the full transformation set is a sub-bullet on
+        `060/060`.
+      - **RB8 `[fixed]`:** already carried by `060/110`'s 🚩 *What "checked"
+        does not reach* (the 6-column board bodies wrapscan skips), which
+        replaced `060/030` as the wrapscan item; widening the scan stays a
+        scope question for Mike there.
+      - **RB9 `[fixed]`:** `CONTRIBUTING.md` now names atelier as the public
+        repo it is, says CI fails an item edit without a rebuilt index, gives
+        the clone step, and points at the index preamble's command, or lets
+        a contributor leave the rebuild to the maintainer. `CLAUDE.md`'s
+        hand-written copy of the command now points at the preamble too.
+      - **RB12 `[fixed]`:** `060/010`'s 2026-08-17 sub-bullet now carries its
+        `review:` line, pointing at `060/070`.
+      - **Still open:** RB10 (cut residuals out of four shipped items; low
+        priority, untouched), and Mike's RB6, RB7 and RB11 above.

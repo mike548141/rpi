@@ -12,6 +12,9 @@
       `../atelier/docs/method/PROPAGATION.md`'s canonical block apart from the pin SHA and one local addition
       (the close's all-clear carries the *pushed* floor run's result). Still nothing mechanical watching this —
       stampscan remains unwired, so each bump's retrofit is found by hand or not at all.
+      review: none queued when this landed (RB12 on `060/090`, added 2026-12-20). The
+      board-split cold pass, `060/070`, was widened to cover this re-stamp on 2026-10-03,
+      47 days later, and ran 2026-10-17 (PASS-WITH-FINDINGS, 0 MAJOR).
     - **2026-10-26**: `0af3006` → `0a2b7a7` — 921 atelier commits, 18 files changed under `docs/method/`
       (1,580 lines added, 132 removed), all read in full. A headless doctrine catch-up session (id
       `b5fafd75-83f2-46d3-9a16-bf299fa05fd6`, Opus 5.5) did it on the principal's instruction. What it moved here:
