@@ -1,4 +1,4 @@
-- [ ] **Land Dependabot's first actions PR (#1), five major bumps.** Queued
+- [~] **Land Dependabot's first actions PR (#1), five major bumps.** Queued
       2026-12-20 by the run that closed `050/010`. Dependabot's first run
       proposes `actions/checkout` 4.4.0 → 7.0.1, `actions/setup-python` 5.6.0
       → 7.1.0, `actions/attest-build-provenance` 2.4.0 → 4.2.2,
@@ -12,3 +12,5 @@
       Node version), any needed edit is made on the PR's branch, a
       `workflow_dispatch` dry run on the PR's head is green, and the PR is
       merged; or it is closed with the reason recorded here.
+    - **Claimed 2026-12-20-1514 UTC** (claimed 2026-12-20-1514, wt: detached worktree
+      `work-rpi-1-1502`), session `e57c639e-2c45-419d-865e-6cdc06f7cff6`.
