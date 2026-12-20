@@ -15,14 +15,14 @@ line, so they overlap Open and Claimed.
 | Section | Open | Claimed | 🎯 Waiting | ⏳ Review |
 | :-- | --: | --: | --: | --: |
 | [Next up (v1.0 blockers)](roadmap/010-next-up-v1-0-blockers/README.md) | 1 | 0 | 0 | 0 |
-| [Fake / counterfeit card detection (the reason the tool exists)](roadmap/020-fake-counterfeit-card-detection-the-reason-the/README.md) | 0 | 2 | 0 | 0 |
+| [Fake / counterfeit card detection (the reason the tool exists)](roadmap/020-fake-counterfeit-card-detection-the-reason-the/README.md) | 3 | 0 | 0 | 0 |
 | [Data capture & sharing (the "build a public database" idea)](roadmap/030-data-capture-sharing-the-build-a-public-databa/README.md) | 2 | 0 | 1 | 0 |
-| [Documentation & release polish (post-0.9)](roadmap/040-documentation-release-polish-post-0-9/README.md) | 1 | 1 | 1 | 0 |
+| [Documentation & release polish (post-0.9)](roadmap/040-documentation-release-polish-post-0-9/README.md) | 1 | 0 | 1 | 0 |
 | [Public-repo hardening (from the 2026-07-30 cold review)](roadmap/050-public-repo-hardening-from-the-2026-07-30-cold/README.md) | 5 | 0 | 2 | 0 |
-| [Floor & doctrine hygiene (to do)](roadmap/060-floor-doctrine-hygiene-to-do/README.md) | 3 | 1 | 3 | 0 |
+| [Floor & doctrine hygiene (to do)](roadmap/060-floor-doctrine-hygiene-to-do/README.md) | 4 | 0 | 3 | 0 |
 | [Smaller cleanups](roadmap/070-smaller-cleanups/README.md) | 1 | 0 | 0 | 1 |
 | ✅ [Done before the split](roadmap/990-done-before-the-split/README.md) | 0 | 0 | 0 | 0 |
-| **All sections** | 13 | 4 | 7 | 1 |
+| **All sections** | 17 | 0 | 7 | 1 |
 
 ## Next up (v1.0 blockers)
 
@@ -34,8 +34,9 @@ line, so they overlap Open and Claimed.
 
 *[Narrative](roadmap/020-fake-counterfeit-card-detection-the-reason-the/README.md)*
 
-- [~] [Capacity fraud test.](roadmap/020-fake-counterfeit-card-detection-the-reason-the/010-capacity-fraud-test.md)
-- [~] [CID/CSD cross-checks.](roadmap/020-fake-counterfeit-card-detection-the-reason-the/020-cid-csd-cross-checks.md)
+- [ ] 🛑 [Hardware-validate the raw-device sweeps on a real removable card.](roadmap/020-fake-counterfeit-card-detection-the-reason-the/040-hardware-validate-the-raw-device-sweeps.md)
+- [ ] [Wire the corners sweep into rpi-sdinfo.](roadmap/020-fake-counterfeit-card-detection-the-reason-the/050-wire-the-corners-sweep-into-rpi-sdinfo.md)
+- [ ] [The aggregate suspicion score (its own ADR).](roadmap/020-fake-counterfeit-card-detection-the-reason-the/060-aggregate-suspicion-score.md)
 
 ## Data capture & sharing (the "build a public database" idea)
 
@@ -49,7 +50,6 @@ line, so they overlap Open and Claimed.
 *[Narrative](roadmap/040-documentation-release-polish-post-0-9/README.md)*
 
 - [ ] 🎯 [Tag and publish.](roadmap/040-documentation-release-polish-post-0-9/030-tag-and-publish.md)
-- [~] [Publish an SBOM.](roadmap/040-documentation-release-polish-post-0-9/040-publish-an-sbom.md)
 
 ## Public-repo hardening (from the 2026-07-30 cold review)
 
@@ -65,7 +65,7 @@ line, so they overlap Open and Claimed.
 
 *[Narrative](roadmap/060-floor-doctrine-hygiene-to-do/README.md)*
 
-- [~] 🎯 [Board-split cold-pass follow-ups — RB1–RB12, five of them Mike's…](roadmap/060-floor-doctrine-hygiene-to-do/090-board-split-cold-pass-follow-ups.md)
+- [ ] 🎯 [Board-split cold-pass follow-ups — RB1–RB12, five of them Mike's…](roadmap/060-floor-doctrine-hygiene-to-do/090-board-split-cold-pass-follow-ups.md)
 - [ ] 🎯 [Cold pass owed — the 0a2b7a7 pin bump's re-stamped floor.](roadmap/060-floor-doctrine-hygiene-to-do/100-cold-pass-owed-the-0a2b7a7-floor-restamp.md)
 - [ ] [Rewrap the wrapscan backlog to 85 columns — a cheap tidy, a few files…](roadmap/060-floor-doctrine-hygiene-to-do/110-rewrap-the-wrapscan-backlog.md)
 - [ ] 🎯 [Personal-data closed list: docs/PERSONAL-DATA.md is owed, and only…](roadmap/060-floor-doctrine-hygiene-to-do/120-personal-data-closed-list.md)

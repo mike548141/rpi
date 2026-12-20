@@ -1,4 +1,4 @@
-- [~] **Capacity fraud test.** ✅ Shipped in 0.6 (`sdverify.py`, `--capacity-check`) and since extended with a
+- [x] **Capacity fraud test.** ✅ Shipped in 0.6 (`sdverify.py`, `--capacity-check`) and since extended with a
       raw-device **corners sweep** (`sdverify.py --device`): probes block 0, every power-of-two offset, and the last
       block of the reported capacity. Because a fake truncates the block address at a power-of-two boundary R, block
       0 and block R alias onto one physical cell, so the (0, R) pair is always probed — a guaranteed catch for any
@@ -20,5 +20,7 @@
         corners (`--yes`, mounted-device refusal). **Hardware validation still owed** — like the corners raw-write
         path, it has not been run against a real removable card; that joins the Pi-hardware blocker watch above
         before it can be trusted end-to-end or auto-wired into `rpi-sdinfo`.
-    - **Claimed 2026-12-20-1533 UTC** (claimed 2026-12-20-1533, wt: detached worktree
-      `work-rpi-1-1502`), session `e57c639e-2c45-419d-865e-6cdc06f7cff6`.
+    - **2026-12-20: closed as delivered; its residuals are leaf items now**
+      (RB10 on `060/090`). Hardware validation of the raw-device sweeps is
+      `020/040`; wiring the corners sweep into `rpi-sdinfo` is `020/050`.
+      Everything else above shipped.
