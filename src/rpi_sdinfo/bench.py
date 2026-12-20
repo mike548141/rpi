@@ -21,17 +21,23 @@
 #     * Windows - no user-space cache-bypass flag, so writes use O_DSYNC-equivalent fsync durability and the
 #                 numbers lean a little optimistic on reads; still enough to spot a slow or fake card.
 #   The numbers are good enough to tell a genuine class-10/A1 card from a slow or counterfeit one, which is
-#   all rpi-sdinfo needs. For the capacity-fraud (fake-card) sweep see verify.py; docs/ROADMAP.md tracks the path
-#   to a true O_DIRECT benchmark.
+#   all rpi-sdinfo needs. For the capacity-fraud (fake-card) sweep see verify.py.
+#
+#   Opt-in --direct goes further on Linux: the file is opened with O_DIRECT and all IO goes through page-aligned
+#   buffers, so the page cache is bypassed outright and the numbers are the device's. Where that is not possible
+#   (not Linux, or the filesystem refuses it with EINVAL, as tmpfs and some FUSE mounts do) it falls back to the
+#   hints above and says so, and the results name the IO mode actually used.
 #
 # Usage (standalone):
-#   rpi-sdbench [--dir /var/tmp] [--runs 3] [--size-mb 64] [--seconds 10] [--json]
+#   rpi-sdbench [--dir /var/tmp] [--runs 3] [--size-mb 64] [--seconds 10] [--direct] [--json]
 #   The test file is created in --dir (default the system temp dir) and removed afterwards. Point --dir at a
 #   path on the card you want to test. --json prints machine-readable results to stdout.
 
 import argparse
+import errno
 import json
 import math
+import mmap
 import os
 import random
 import statistics
@@ -51,6 +57,15 @@ F_NOCACHE = 48
 # Open in binary mode where the OS distinguishes it (Windows), a no-op elsewhere. Without this Windows would
 # translate bytes and corrupt the timing/size maths
 O_BINARY = getattr(os, 'O_BINARY', 0)
+
+# Linux-only (and not on every libc/arch); 0 where absent, so `if O_DIRECT` doubles as the availability test
+O_DIRECT = getattr(os, 'O_DIRECT', 0)
+
+# O_DIRECT needs the buffer address, the file offset and the length all aligned to the device's logical block
+# size (512 B or 4 KiB). 4096 satisfies both and is also the page size mmap hands back, so one unit covers all
+# three. A block size that is not a multiple is rounded down to one (never up, so we never write past the
+# requested size) rather than refused, because a clamped sweep block can land on an odd size
+DIRECT_ALIGN = 4096
 
 # os.pread / os.pwrite are POSIX-only. On Windows fall back to seek-then-read/write. We are single-threaded so
 # the non-atomic seek+IO is safe here
@@ -105,6 +120,78 @@ def _evict_read_cache(file_descriptor, offset, length):
     except OSError:
       pass
 
+#======================================
+# O_DIRECT mode (opt-in, --direct)
+#--------------------------------------
+
+MODE_HINTS = 'cache-hints'
+MODE_DIRECT = 'O_DIRECT'
+
+class _DirectRefused(Exception):
+  """O_DIRECT was refused (EINVAL) before any IO succeeded: the filesystem does not support it"""
+
+def _direct_unavailable():
+  """Why O_DIRECT cannot be used on this platform, or None when it can"""
+  if not sys.platform.startswith('linux'):
+    return 'O_DIRECT is Linux-only (this is %s)' % sys.platform
+  if not O_DIRECT:
+    return 'this Python has no os.O_DIRECT'
+  return None
+
+class IoMode(object):
+  """Which IO path a benchmark uses, shared by every phase so a fallback sticks for the rest of the run and the
+  mode reported is the one actually used. `on_fallback(reason)` is for progress output only"""
+  def __init__(self, direct=False, on_fallback=None):
+    self.requested = direct
+    self.reason = None
+    self.used_direct = False
+    self._on_fallback = on_fallback
+    self.direct = False
+    if direct:
+      self.reason = _direct_unavailable()
+      self.direct = self.reason is None
+
+  @property
+  def name(self):
+    if self.direct:
+      return MODE_DIRECT
+    # Direct IO worked for earlier phases and then was refused: the numbers are from two different paths
+    return 'mixed (O_DIRECT, then cache-hints)' if self.used_direct else MODE_HINTS
+
+  def fall_back(self, reason):
+    self.direct = False
+    self.reason = reason
+    if self._on_fallback:
+      self._on_fallback(reason)
+
+  def run_direct(self, function, *args):
+    """Call a direct-IO primitive; on a refusal switch to cache-hints and return None so the caller redoes it"""
+    try:
+      result = function(*args)
+    except _DirectRefused as exc:
+      self.fall_back(str(exc))
+      return None
+    self.used_direct = True
+    return result
+
+def _direct_block(block_size):
+  """Round a block size down to a whole number of DIRECT_ALIGN units (at least one)"""
+  return max(DIRECT_ALIGN, block_size // DIRECT_ALIGN * DIRECT_ALIGN)
+
+def _aligned_buffer(size, fill):
+  """A page-aligned buffer of `size` bytes: an anonymous mmap, since a bytes object has no alignment guarantee.
+  Random-filled when `fill`, so a card that dedupes or compresses can't cheat"""
+  buffer = mmap.mmap(-1, size)
+  if fill:
+    buffer.write(os.urandom(size))
+  return buffer
+
+def _refused(exc, path, operations_done):
+  """Turn an EINVAL on the open or the very first IO into _DirectRefused; anything else is a real error"""
+  if exc.errno == errno.EINVAL and not operations_done:
+    return _DirectRefused('O_DIRECT refused by the filesystem under %s (EINVAL); used cache-hints instead' % path)
+  return exc
+
 def _percentile(sorted_vals, q):
   """Linear-interpolation percentile (q in 0..100) over an already-sorted, non-empty list. Avoids
   statistics.quantiles so we stay on the 3.6 floor this tool targets
@@ -152,8 +239,38 @@ def _result(total_bytes, operations, elapsed_s, latencies_s):
 # The three benchmark primitives
 #--------------------------------------
 
-def sequential_write(path, size_bytes, block_size=SEQ_BLOCK):
-  """Write size_bytes to path in block_size chunks and time it. Creates/truncates the file to size_bytes"""
+def _sequential_write_direct(path, size_bytes, block_size):
+  """sequential_write through O_DIRECT and an aligned buffer; same shape and timing as the hinted version.
+  O_DSYNC stays on (as in _write_flags) because O_DIRECT alone does not make the device flush its own cache"""
+  block_size = _direct_block(min(block_size, size_bytes) or size_bytes)
+  blocks = max(1, size_bytes // block_size)
+  buffer = _aligned_buffer(block_size, True)
+  latencies = []
+  file_descriptor = None
+  try:
+    file_descriptor = os.open(path, _write_flags() | O_DIRECT, 0o644)
+    start = time.perf_counter()
+    for _ in range(blocks):
+      operation_start = time.perf_counter()
+      os.write(file_descriptor, buffer)
+      latencies.append(time.perf_counter() - operation_start)
+    os.fsync(file_descriptor)
+    elapsed = time.perf_counter() - start
+  except OSError as exc:
+    raise _refused(exc, path, latencies)
+  finally:
+    if file_descriptor is not None:
+      os.close(file_descriptor)
+    buffer.close()
+  return _result(blocks * block_size, blocks, elapsed, latencies)
+
+def sequential_write(path, size_bytes, block_size=SEQ_BLOCK, io_mode=None):
+  """Write size_bytes to path in block_size chunks and time it. Creates/truncates the file to size_bytes.
+  `io_mode` (an IoMode) opts into O_DIRECT; None keeps the cache-bypass hints"""
+  if io_mode is not None and io_mode.direct:
+    result = io_mode.run_direct(_sequential_write_direct, path, size_bytes, block_size)
+    if result is not None:
+      return result
   block_size = min(block_size, size_bytes) or size_bytes
   blocks = max(1, size_bytes // block_size)
   buffer = os.urandom(block_size)  # Random data so a card/controller that dedupes or compresses can't cheat
@@ -172,8 +289,46 @@ def sequential_write(path, size_bytes, block_size=SEQ_BLOCK):
     os.close(file_descriptor)
   return _result(blocks * block_size, blocks, elapsed, latencies)
 
-def random_io(path, size_bytes, mode, duration_s=DEFAULT_SECONDS, block_size=RAND_BLOCK):
-  """Do random block_size reads or writes at aligned offsets across an existing size_bytes file for duration_s"""
+def _random_io_direct(path, size_bytes, mode, duration_s, block_size):
+  """random_io through O_DIRECT. Offsets are multiples of the (aligned) block size, so they are aligned too;
+  os.readv fills the aligned buffer in place (os.pread would hand back an unaligned bytes object)"""
+  block_size = _direct_block(block_size)
+  aligned_blocks = max(1, (size_bytes - block_size) // block_size)
+  buffer = _aligned_buffer(block_size, mode == 'write')
+  latencies = []
+  file_descriptor = None
+  try:
+    flags = os.O_RDWR | O_BINARY | O_DIRECT | (os.O_DSYNC if (mode == 'write' and hasattr(os, 'O_DSYNC')) else 0)
+    file_descriptor = os.open(path, flags)
+    deadline = time.perf_counter() + duration_s
+    start = time.perf_counter()
+    while time.perf_counter() < deadline:
+      offset = random.randint(0, aligned_blocks) * block_size
+      operation_start = time.perf_counter()
+      os.lseek(file_descriptor, offset, os.SEEK_SET)
+      if mode == 'read':
+        os.readv(file_descriptor, [buffer])
+      else:
+        os.write(file_descriptor, buffer)
+      latencies.append(time.perf_counter() - operation_start)
+    if mode == 'write':
+      os.fsync(file_descriptor)
+    elapsed = time.perf_counter() - start
+  except OSError as exc:
+    raise _refused(exc, path, latencies)
+  finally:
+    if file_descriptor is not None:
+      os.close(file_descriptor)
+    buffer.close()
+  return _result(len(latencies) * block_size, len(latencies), elapsed, latencies)
+
+def random_io(path, size_bytes, mode, duration_s=DEFAULT_SECONDS, block_size=RAND_BLOCK, io_mode=None):
+  """Do random block_size reads or writes at aligned offsets across an existing size_bytes file for duration_s.
+  `io_mode` (an IoMode) opts into O_DIRECT; None keeps the cache-bypass hints"""
+  if io_mode is not None and io_mode.direct:
+    result = io_mode.run_direct(_random_io_direct, path, size_bytes, mode, duration_s, block_size)
+    if result is not None:
+      return result
   aligned_blocks = max(1, (size_bytes - block_size) // block_size)
   buffer = os.urandom(block_size) if mode == 'write' else None
   latencies = []
@@ -206,7 +361,7 @@ def random_io(path, size_bytes, mode, duration_s=DEFAULT_SECONDS, block_size=RAN
 # Orchestration
 #--------------------------------------
 
-def benchmark_once(path, size_bytes, duration_s=DEFAULT_SECONDS, on_phase=None):
+def benchmark_once(path, size_bytes, duration_s=DEFAULT_SECONDS, on_phase=None, io_mode=None):
   """Run the full A1-style suite once against the file at path, returning per-test metrics.
   `on_phase(name)` is an optional callback fired before each phase (e.g. to drive a progress spinner)
   """
@@ -214,11 +369,11 @@ def benchmark_once(path, size_bytes, duration_s=DEFAULT_SECONDS, on_phase=None):
     if on_phase:
       on_phase(name)
   phase('sequential write')
-  seq_write = sequential_write(path, size_bytes)
+  seq_write = sequential_write(path, size_bytes, io_mode=io_mode)
   phase('random 4 KiB write')
-  rand_write = random_io(path, size_bytes, 'write', duration_s)
+  rand_write = random_io(path, size_bytes, 'write', duration_s, io_mode=io_mode)
   phase('random 4 KiB read')
-  rand_read = random_io(path, size_bytes, 'read', duration_s)
+  rand_read = random_io(path, size_bytes, 'read', duration_s, io_mode=io_mode)
   return {'seq_write': seq_write, 'rand_write': rand_write, 'rand_read': rand_read}
 
 def _sweep_blocks(size_bytes, block_sizes=SWEEP_BLOCKS):
@@ -233,7 +388,7 @@ def _fmt_block(block_bytes):
     return '%d MiB' % (block_bytes // (1024 * 1024))
   return '%d KiB' % (block_bytes // 1024)
 
-def block_size_sweep(path, size_bytes, block_sizes=SWEEP_BLOCKS, on_phase=None):
+def block_size_sweep(path, size_bytes, block_sizes=SWEEP_BLOCKS, on_phase=None, io_mode=None):
   """Measure sequential write throughput at a range of block sizes over one file, smallest block first.
   The throughput-vs-block-size curve is diagnostic: a genuine card climbs then plateaus as the block grows
   past the controller's page/erase granularity, so a curve that stays flat, collapses at small blocks, or
@@ -244,7 +399,7 @@ def block_size_sweep(path, size_bytes, block_sizes=SWEEP_BLOCKS, on_phase=None):
   for block_bytes in _sweep_blocks(size_bytes, block_sizes):
     if on_phase:
       on_phase(block_bytes)
-    metrics = sequential_write(path, size_bytes, block_bytes)
+    metrics = sequential_write(path, size_bytes, block_bytes, io_mode=io_mode)
     sweep.append({'block_bytes': block_bytes, 'mbps': metrics['mbps'],
                   'iops': metrics['iops'], 'lat': metrics['lat']})
   return sweep
@@ -259,15 +414,16 @@ def empty_results():
     'read': {'rand_4kb_mbps': [], 'rand_4kb_iops': [], 'rand_4kb_latency': [], 'rand_4kb_latency_pct': []}
   }
 
-def run(path, runs=DEFAULT_RUNS, size_bytes=DEFAULT_SIZE_MB * 1024 * 1024, duration_s=DEFAULT_SECONDS, on_run=None, on_phase=None):
+def run(path, runs=DEFAULT_RUNS, size_bytes=DEFAULT_SIZE_MB * 1024 * 1024, duration_s=DEFAULT_SECONDS, on_run=None, on_phase=None,
+        io_mode=None):
   """Run the suite `runs` times, collecting samples into the rpi-sdinfo result structure.
   `on_run(run_number, run_metrics)` fires after each run; `on_phase(run_number, phase_name)` fires before each
-  phase within a run - both optional, both purely for progress reporting.
+  phase within a run - both optional, both purely for progress reporting. `io_mode` is an optional IoMode.
   """
   results = empty_results()
   for run_number in range(1, runs + 1):
     phase_cb = (lambda name, n=run_number: on_phase(n, name)) if on_phase else None
-    metrics = benchmark_once(path, size_bytes, duration_s, on_phase=phase_cb)
+    metrics = benchmark_once(path, size_bytes, duration_s, on_phase=phase_cb, io_mode=io_mode)
     results['write']['seq_mbps'].append(metrics['seq_write']['mbps'])
     results['write']['seq_iops'].append(metrics['seq_write']['iops'])
     results['write']['seq_latency'].append(metrics['seq_write']['lat_ms'])
@@ -323,6 +479,7 @@ def main(argv=None):
   parser.add_argument('--size-mb', type=int, default=DEFAULT_SIZE_MB, help='Test file size in MiB (default: %(default)s)')
   parser.add_argument('--seconds', type=int, default=DEFAULT_SECONDS, help='Duration of each random IO test (default: %(default)s)')
   parser.add_argument('--block-sweep', action='store_true', help='Also sweep sequential write throughput across a range of block sizes (diagnostic curve)')
+  parser.add_argument('--direct', action='store_true', help='Linux only: open the test file with O_DIRECT and aligned buffers to bypass the page cache; falls back to cache-bypass hints, saying why, if the platform or filesystem refuses')
   parser.add_argument('--keep', action='store_true', help='Keep the test file instead of deleting it')
   parser.add_argument('--json', action='store_true', help='Emit machine-readable JSON to stdout (progress on stderr)')
   args = parser.parse_args(argv)
@@ -331,6 +488,13 @@ def main(argv=None):
   from . import ui
   status = ui.Console(sys.stderr if args.json else sys.stdout)
   spinner = ui.Spinner(status)
+
+  def on_fallback(reason):
+    spinner.clear()
+    status.line(status.badge('O_DIRECT unavailable', 'warn') + ' ' + reason)
+  io_mode = IoMode(args.direct, on_fallback)
+  if args.direct and not io_mode.direct:
+    on_fallback(io_mode.reason + '; using cache-bypass hints instead')
 
   test_file = os.path.join(args.dir, 'sd.test.file')
   size_bytes = args.size_mb * 1024 * 1024
@@ -356,9 +520,9 @@ def main(argv=None):
 
   sweep = None
   try:
-    results = run(test_file, args.runs, size_bytes, args.seconds, on_run=on_run, on_phase=on_phase)
+    results = run(test_file, args.runs, size_bytes, args.seconds, on_run=on_run, on_phase=on_phase, io_mode=io_mode)
     if args.block_sweep:
-      sweep = block_size_sweep(test_file, size_bytes, on_phase=on_sweep_phase)
+      sweep = block_size_sweep(test_file, size_bytes, on_phase=on_sweep_phase, io_mode=io_mode)
       spinner.clear()
   finally:
     spinner.stop()
@@ -368,13 +532,14 @@ def main(argv=None):
   means = summary(results)
   if args.json:
     payload = {'dir': args.dir, 'runs': args.runs, 'size_mb': args.size_mb,
-               'seconds': args.seconds, 'mean': means, 'samples': results}
+               'seconds': args.seconds, 'io_mode': io_mode.name, 'io_fallback_reason': io_mode.reason if args.direct else None,
+               'mean': means, 'samples': results}
     if sweep is not None:
       payload['block_sweep'] = sweep
     print(json.dumps(payload, indent=2))
     return 0
 
-  status.section('Mean over all runs')
+  status.section('Mean over all runs', 'IO mode: ' + io_mode.name)
   status.kv('Sequential write', f'{means["seq_write"]["mbps"]:.1f} MBps', value_style='bold', note=f'p95 {means["seq_write"]["lat"]["p95_ms"]:.2f} ms')
   status.kv('Random 4 KiB write', f'{means["rand_write"]["iops"]:.0f} IOPS ({means["rand_write"]["mbps"]:.2f} MBps)', value_style='bold', note=f'p95 {means["rand_write"]["lat"]["p95_ms"]:.2f} ms')
   status.kv('Random 4 KiB read', f'{means["rand_read"]["iops"]:.0f} IOPS ({means["rand_read"]["mbps"]:.2f} MBps)', value_style='bold', note=f'p95 {means["rand_read"]["lat"]["p95_ms"]:.2f} ms')

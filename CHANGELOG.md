@@ -71,6 +71,16 @@ All notable changes to rpi-sdinfo are recorded here. The format loosely follows
   is how both bugs above survived).
 
 ### Added
+- **`rpi-sdbench --direct`: an opt-in true O_DIRECT path on Linux** (board `070/010`). Opens the test file with
+  `O_DIRECT` and does every read and write through a page-aligned buffer (an anonymous `mmap`; reads fill it in
+  place with `os.readv`), so the page cache is bypassed outright and the numbers are the device's. Block sizes
+  are rounded down to 4 KiB multiples, which satisfies both 512 B and 4 KiB logical blocks. Where the platform
+  has no `O_DIRECT`, or the open or first IO fails with `EINVAL` (tmpfs, some FUSE mounts), it falls back to the
+  existing cache-bypass hints and says why (on stderr with `--json`, else in the normal output). The text output names the IO mode, and `--json` gains
+  `io_mode` (`O_DIRECT` or `cache-hints`) and `io_fallback_reason`; existing keys are unchanged, and without
+  `--direct` the IO behaves exactly as before. Standard library only, 3.6 floor. A Linux test runs the real
+  O_DIRECT IO where the temp dir's filesystem accepts it, and skips otherwise. It has not been run against an SD
+  card on a Pi (board `010/010`).
 - **Brand↔MID as a learned brand-set signal (first slice: neutral context, no score).** The free-text make/OEM
   brand lists in the CID table are now folded into a countable **set of brands observed shipping under each MID**
   (and MID/OID), derived live from the table so it grows with the data — `brand_sets()` / `brands_observed()` in

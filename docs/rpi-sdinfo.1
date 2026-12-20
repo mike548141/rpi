@@ -91,6 +91,20 @@ page/erase granularity, so a flat, collapsing, or non-scaling curve is a tell fo
 controller. Non-destructive; off by default. Also available standalone as
 .BR "rpi-sdbench \-\-block-sweep" .
 .TP
+.B \-\-direct
+.RB ( rpi-sdbench
+only.) Linux only. Open the test file with
+.B O_DIRECT
+and do all IO through page-aligned buffers, so the kernel page cache is bypassed and the numbers are the
+device's. Opt-in; by default the benchmark uses cache-bypassing hints instead. If the platform has no
+.B O_DIRECT
+or the filesystem refuses it (tmpfs and some FUSE mounts do), the run falls back to the hints and says why.
+The IO mode actually used is reported in the output and as
+.B io_mode
+(plus
+.BR io_fallback_reason )
+in the JSON.
+.TP
 .B \-\-no\-benchmark
 Only gather and print card detail; skip the performance test.
 .TP
