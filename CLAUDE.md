@@ -215,7 +215,7 @@ detection** (capacity fraud + CID/CSD metadata contradictions); everything else 
   autonomy is the doctrine floor above (grant history: atelier AUTONOMY's table). ⚠️ Since 2026-07-29 this repo
   is **PUBLIC**, so a push *is* publication — the autonomy stands, but the scan floor is now the only thing
   between a commit and the world. Use the repo's message style + the `Co-Authored-By` trailer.
-- **Tests:** `python3 -m unittest discover -s tests` (stdlib `unittest`, no deps, ~3 s). Add/adjust tests with
+- **Tests:** `python3 -m unittest discover -s tests` (stdlib `unittest`, no deps, ~10 s). Add/adjust tests with
   behaviour changes and keep the suite green. The package must stay importable via `src/` on the path (tests do
   this through `tests/_loader.py`).
 - **Lint:** `ruff check .` (dev-only tool, config in `pyproject.toml`; install via `pip install -e ".[dev]"`).

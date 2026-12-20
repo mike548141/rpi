@@ -31,3 +31,12 @@
       board**, with the days it has stood, and **blocks nothing**. So
       2026-12-31 makes the debt loud, not the commits fail. The claim is
       released.
+    - **2026-12-20, later: 60 → 19.** `docs/ARCHITECTURE.md` was open for
+      other work (its `bench.py` row and testing section owed the new
+      `--direct` path, and its "~3 s" suite time was stale), so it was
+      rewrapped in the same commit (41 → 0). The prose was reflowed by script,
+      and `git diff -w --word-diff` shows only that commit's three content
+      edits as word changes. Two more item first lines went the same way
+      earlier (`060/060`, `060/090`). Left: the first lines of 19 board
+      items, each to take when its item is next open.
+
