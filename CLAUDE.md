@@ -1,5 +1,5 @@
 <!-- stamp:begin source=docs/method/PROPAGATION.md region=floor -->
-## Doctrine — inherited from atelier (pinned `atelier@903991f0`)
+## Doctrine — inherited from atelier (pinned `atelier@c8ad7c62`)
 
 This repo works by the atelier operating model. The safety floor here is
 **inlined so it binds even if atelier is never read**; all richer doctrine lives
@@ -89,7 +89,7 @@ in atelier and is read on demand — never wholesale.
   (`PROPAGATION.md` § *Pointing up*.)
 - **Source & drift:** canonical doctrine is `../atelier/docs/method/`. At
   session start run `A="${ATELIER_TOOLS:-$(git config hooks.atelierTools)}/..";
-  git -C "$A" fetch -q && git -C "$A" log --oneline 903991f0..origin/main` — the
+  git -C "$A" fetch -q && git -C "$A" log --oneline c8ad7c62..origin/main` — the
   parent's published mainline (its remote is assumed to be `origin`), never
   whatever branch its checkout is parked on. The path comes from the hooks'
   tools setting, never `../`, so it resolves from a worktree too. A failed
@@ -103,10 +103,14 @@ in atelier and is read on demand — never wholesale.
   fact of this kind it learns (an invoice, a mail, a provider's page, the
   principal's word; never a secret's value) up to the root with its source and
   date; where the root cannot be reached, it holds the fact in its own record
-  marked owed to the root. The **expected toolbox** (which tools to expect, and
-  how to find them) is atelier's: `method/TOOLBOX.md`. The root is a private
-  repo like any other: it may be named, and in a public tree what it holds and
-  its condition go by type only (`RECORD.md` § *The record is public*).
+  marked owed to the root. Before asking the principal to do something at a
+  provider by hand, look in the root for a credential that reaches it, or a way
+  to mint one, and use that within this repo's grants; asking him instead is an
+  exception, recorded with its reason. The **expected toolbox** (which tools to
+  expect, and how to find them) is atelier's: `method/TOOLBOX.md`. The root is a
+  private repo like any other: it may be named, and in a public tree what it
+  holds and its condition go by type only (`RECORD.md` § *The record is
+  public*).
 - **This repo's visibility:** **PUBLIC** since 2026-07-29 (owner's explicit
   instruction, after the [ADR 0009](docs/decisions/0009-publish-safety-review.md)
   publish-safety review).

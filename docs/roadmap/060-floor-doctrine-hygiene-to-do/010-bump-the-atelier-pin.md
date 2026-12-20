@@ -95,3 +95,22 @@
       `pins.py --floor --child .` exits 0; `floor.py --plane ci` exits 0.
       review: not warranted, for the same reason as the 2026-12-06 bump: the
       copy is checked word for word by `pins.py --floor`.
+    - **2026-12-20**: `903991f0` → `c8ad7c62`: 328 atelier commits. Done by a
+      headless Opus 5.5 work run (session `e57c639e-2c45-419d-865e-6cdc06f7cff6`),
+      because `ccopen` reported the floor had moved. **Read in full:** `git diff
+      903991f0 c8ad7c62 -- docs/method/PROPAGATION.md`. The `floor` region gained
+      one sentence in *Estate resources* (before asking the principal to do
+      something at a provider by hand, look in the root for a credential or a
+      way to mint one; asking instead is an exception, recorded with its
+      reason), re-copied word for word. The plugin-install variant of *Source &
+      drift* also gained a line; it does not apply here. **Skimmed, not read
+      line by line:** the `docs/method/` hunks of `RECORD.md`, `PRINCIPLES.md`,
+      `TOOLBOX.md`, `README.md`, `DATA-PROTECTION.md`, `CONCURRENCY.md` and
+      `GUARDS.md`. Nothing in them is restated in this repo's text beneath the
+      block. `ECONOMICS.md` was read in full for `060/050`. atelier's reusable
+      `floor.yml` changed too (the pin is resolved as a whole commit, and a ref
+      named like the pin is refused). This repo calls it at `@main`, so the
+      change arrives with no edit here. **Verified:** `pins.py` reads `current`
+      and `✓ identical`; `pins.py --floor --child .` exits 0.
+      review: not warranted, for the same reason as the 2026-12-06 bump: the
+      copy is checked word for word by `pins.py --floor`.
