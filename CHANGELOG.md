@@ -15,6 +15,12 @@ All notable changes to rpi-sdinfo are recorded here. The format loosely follows
   can be moved to other code and a SHA cannot. That matters most in the release job, which holds the credentials
   that sign the provenance attestations. `.github/dependabot.yml` proposes weekly grouped bumps for the
   `github-actions` ecosystem. The floor's call to atelier's reusable workflow stays at `@main` on purpose (ADR 0008).
+- **Workflow actions moved to their Node 24 majors** (board `050/070`, Dependabot PR #1): `actions/checkout` 7.0.1,
+  `actions/setup-python` 7.1.0, `actions/attest-build-provenance` 4.2.2 (now a wrapper over `actions/attest`),
+  `actions/upload-artifact` 7.0.2, `softprops/action-gh-release` 3.0.6, still SHA-pinned. Each SHA was checked
+  against its release tag in full. Every input and output `release.yml` uses (`subject-path`, `bundle-path`, `files`,
+  `generate_release_notes`, `fail_on_unmatched_files`) is present at the pinned commits. CI's full matrix and a
+  release dry run passed. The attest and publish steps run only on a tag push, so the next tag is their first run.
 - **Publish-safety review — verdict SAFE TO PUBLISH** ([ADR 0009](docs/decisions/0009-publish-safety-review.md)).
   The six-gate check this repo must pass before its visibility can be flipped, run as the pilot for the wider
   three-repo push. Evidence, not assurances: **leakscan 11 → 0** (all 11 triaged as false positives — the author
