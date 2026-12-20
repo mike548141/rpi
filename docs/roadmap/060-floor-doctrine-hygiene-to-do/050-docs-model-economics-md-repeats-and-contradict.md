@@ -1,4 +1,4 @@
-- [ ] 🚩 **`docs/MODEL-ECONOMICS.md` repeats and CONTRADICTS house doctrine.**
+- [~] 🚩 **`docs/MODEL-ECONOMICS.md` repeats and CONTRADICTS house doctrine.**
       Queued 2026-08-09 from atelier's estate-wide duplication audit. This item previously read *"this repo's file is its own document, not a
       doctrine pointer, so nothing is stale"*, and treated the question as a cosmetic rename. **That claim was
       false**, and is corrected here rather than quietly replaced, because it is precisely what kept the file
@@ -29,3 +29,5 @@
       used for every job including orchestration"*. A session states its tier and does not ask. Review stays on
       the tier the principal names. So this file's fixed role mapping now contradicts two parent rulings, not
       one. The fix above is unchanged: delete it, and point up.
+    - **Claimed 2026-12-20-1506 UTC** (claimed 2026-12-20-1506, wt: detached worktree `work-rpi-1-1502`), headless
+      work run, session `e57c639e-2c45-419d-865e-6cdc06f7cff6`.
