@@ -1,4 +1,4 @@
-- [~] **Rewrap the wrapscan backlog to 85 columns — a cheap tidy, a few files
+- [ ] **Rewrap the wrapscan backlog to 85 columns — a cheap tidy, a few files
       at a time.** Queued 2026-10-27 from Mike's ruling on `060/030` (85 for
       new writing, history exempt). Do **not** mass-rewrap in one pass. Take a
       file whenever it is open for other work.
@@ -17,5 +17,17 @@
         6 columns, as if they were code (RB8 on `060/090`). So the board is
         checked on first lines only. Widening either is a scope choice to
         put to Mike, not part of this tidy.
-    - **Claimed 2026-12-20-1512 UTC** (claimed 2026-12-20-1512, wt: detached worktree
-      `work-rpi-1-1502`), session `e57c639e-2c45-419d-865e-6cdc06f7cff6`.
+    - **2026-12-20: 98 → 62.** A work run (session
+      `e57c639e-2c45-419d-865e-6cdc06f7cff6`) took only the files it had open
+      for other work, as the ruling says: the `060/050` rewrite (the old
+      `MODEL-ECONOMICS.md` lines are gone), `docs/roadmap/README.md` (6 → 0),
+      the `050` narrative (5 → 0), and the first lines of `050/010`, `050/030`,
+      `050/050`, `060/010`, `060/040` and `060/070`. Each change is whitespace
+      only (`git diff -w --word-diff` shows no word changed, apart from one
+      sentence moving past a marker comment). Left: `docs/ARCHITECTURE.md`
+      41, and the first lines of 21 board items. What the `review-by` date
+      does, read in atelier `tools/floor.py`'s help for `advisory` at
+      `c8ad7c62`: a passed date shows **red on the floor line and the fleet
+      board**, with the days it has stood, and **blocks nothing**. So
+      2026-12-31 makes the debt loud, not the commits fail. The claim is
+      released.

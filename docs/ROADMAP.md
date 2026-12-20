@@ -19,10 +19,10 @@ line, so they overlap Open and Claimed.
 | [Data capture & sharing (the "build a public database" idea)](roadmap/030-data-capture-sharing-the-build-a-public-databa/README.md) | 2 | 0 | 1 | 0 |
 | [Documentation & release polish (post-0.9)](roadmap/040-documentation-release-polish-post-0-9/README.md) | 2 | 0 | 1 | 0 |
 | [Public-repo hardening (from the 2026-07-30 cold review)](roadmap/050-public-repo-hardening-from-the-2026-07-30-cold/README.md) | 6 | 0 | 2 | 0 |
-| [Floor & doctrine hygiene (to do)](roadmap/060-floor-doctrine-hygiene-to-do/README.md) | 4 | 2 | 3 | 0 |
+| [Floor & doctrine hygiene (to do)](roadmap/060-floor-doctrine-hygiene-to-do/README.md) | 5 | 0 | 3 | 0 |
 | [Smaller cleanups](roadmap/070-smaller-cleanups/README.md) | 1 | 0 | 0 | 0 |
 | ✅ [Done before the split](roadmap/990-done-before-the-split/README.md) | 0 | 0 | 0 | 0 |
-| **All sections** | 18 | 2 | 7 | 0 |
+| **All sections** | 19 | 0 | 7 | 0 |
 
 ## Next up (v1.0 blockers)
 
@@ -66,11 +66,10 @@ line, so they overlap Open and Claimed.
 
 *[Narrative](roadmap/060-floor-doctrine-hygiene-to-do/README.md)*
 
-- [~] [Raise in atelier.](roadmap/060-floor-doctrine-hygiene-to-do/040-raise-in-atelier.md)
 - [ ] [Declare this repo's pathscan source root once atelier ships the…](roadmap/060-floor-doctrine-hygiene-to-do/080-declare-the-pathscan-source-root.md)
 - [ ] 🎯 [Board-split cold-pass follow-ups — RB1–RB12, five of them Mike's…](roadmap/060-floor-doctrine-hygiene-to-do/090-board-split-cold-pass-follow-ups.md)
 - [ ] 🎯 [Cold pass owed — the 0a2b7a7 pin bump's re-stamped floor.](roadmap/060-floor-doctrine-hygiene-to-do/100-cold-pass-owed-the-0a2b7a7-floor-restamp.md)
-- [~] [Rewrap the wrapscan backlog to 85 columns — a cheap tidy, a few files…](roadmap/060-floor-doctrine-hygiene-to-do/110-rewrap-the-wrapscan-backlog.md)
+- [ ] [Rewrap the wrapscan backlog to 85 columns — a cheap tidy, a few files…](roadmap/060-floor-doctrine-hygiene-to-do/110-rewrap-the-wrapscan-backlog.md)
 - [ ] 🎯 [Personal-data closed list: docs/PERSONAL-DATA.md is owed, and only…](roadmap/060-floor-doctrine-hygiene-to-do/120-personal-data-closed-list.md)
 
 ## Smaller cleanups

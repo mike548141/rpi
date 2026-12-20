@@ -1,4 +1,5 @@
-- [x] **Cold pass run — the board split (structural change to this repo's record store).** ✅ Verdict landed
+- [x] **Cold pass run — the board split (structural change to this repo's record
+      store).** ✅ Verdict landed
       2026-10-17 2113 UTC: **PASS-WITH-FINDINGS, 0 MAJOR, 12 MINOR** — cycle closed under the no-MAJOR rule; the
       findings, Mike's five rulings and the two hand-ups are consolidated on
       [`060/090`](090-board-split-cold-pass-follow-ups.md). Taken by a non-author. **Brief written 2026-10-03 1151 UTC**, by a non-author session on Opus 5.5 at Mike's instruction (off-tier,
