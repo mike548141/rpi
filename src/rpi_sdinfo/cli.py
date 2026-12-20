@@ -1123,16 +1123,27 @@ def compute_perf(sys_info, args, spinner, progress):
   def on_sweep_phase(block_bytes):
     spinner.update('Block sweep  ' + sdbench._fmt_block(block_bytes) + '…')
 
+  # Opt-in O_DIRECT (see bench.py); without --direct this is the cache-hints path, unchanged
+  def on_fallback(reason):
+    spinner.clear()
+    progress.line(progress.badge('O_DIRECT unavailable', 'warn') + ' ' + reason)
+  direct = getattr(args, 'direct', False)
+  io_mode = sdbench.IoMode(direct, on_fallback)
+  if direct and not io_mode.direct:
+    on_fallback(io_mode.reason + '; using cache-bypass hints instead')
+
   try:
-    perf = sdbench.run(test_file, args.runs, size_bytes, args.seconds, on_run=on_run, on_phase=on_phase)
+    perf = sdbench.run(test_file, args.runs, size_bytes, args.seconds, on_run=on_run, on_phase=on_phase, io_mode=io_mode)
     # Opt-in throughput-vs-block-size curve, run after the A1 suite while the test file is still around
     if getattr(args, 'block_sweep', False):
-      perf['block_sweep'] = sdbench.block_size_sweep(test_file, size_bytes, on_phase=on_sweep_phase)
+      perf['block_sweep'] = sdbench.block_size_sweep(test_file, size_bytes, on_phase=on_sweep_phase, io_mode=io_mode)
       spinner.clear()
   finally:
     spinner.stop()
     if os.path.isfile(test_file):
       os.remove(test_file)
+  perf['io_mode'] = io_mode.name
+  perf['io_fallback_reason'] = io_mode.reason if direct else None
   sys_info['perf'] = perf
 
   # Best guess of real world performance: median of the best half of runs (drops slow outliers)
@@ -1144,7 +1155,11 @@ def compute_perf(sys_info, args, spinner, progress):
 def render_benchmark(console, sys_info):
   """The headline result table: best-half median plus mean and standard deviation over all runs"""
   perf = sys_info['perf']
-  console.section('Result', note='best-half median ' + console.g['dot'] + ' mean ' + console.g['dot'] + ' stdev over all runs')
+  note = 'best-half median ' + console.g['dot'] + ' mean ' + console.g['dot'] + ' stdev over all runs'
+  # Name the IO path only when it is not the default, so a plain run's report reads as before
+  if perf.get('io_mode', sdbench.MODE_HINTS) != sdbench.MODE_HINTS or perf.get('io_fallback_reason'):
+    note += ' ' + console.g['dot'] + ' IO mode: ' + perf['io_mode']
+  console.section('Result', note=note)
   _render_metric(console, 'Sequential write', perf['write']['seq_mbps'], 'MBps', 1)
   _render_metric(console, 'Random 4K write', perf['write']['rand_4kb_iops'], 'IOPS', 0)
   _render_metric(console, 'Random 4K read', perf['read']['rand_4kb_iops'], 'IOPS', 0)
@@ -1516,6 +1531,7 @@ def parse_args(argv=None):
   parser.add_argument('--size-mb', type=int, default=sdbench.DEFAULT_SIZE_MB, help='Test file size in MiB (default: %(default)s)')
   parser.add_argument('--seconds', type=int, default=sdbench.DEFAULT_SECONDS, help='Duration of each random IO test (default: %(default)s)')
   parser.add_argument('--block-sweep', action='store_true', help='Also measure sequential write throughput across a range of block sizes (a diagnostic curve; a flat or collapsing curve is a worn/fake tell). Non-destructive')
+  parser.add_argument('--direct', action='store_true', help='Linux only: benchmark with O_DIRECT and aligned buffers to bypass the page cache; falls back to cache-bypass hints, saying why, if the platform or filesystem refuses')
   parser.add_argument('--no-benchmark', action='store_true', help='Only gather and print card detail, skip the performance test')
   parser.add_argument('--capacity-check', action='store_true', help='Also run a capacity-fraud sweep (fills free space, writes+verifies to unmask fake cards). Slow; adds flash wear')
   parser.add_argument('--capacity-mb', type=int, default=None, help='Cap the capacity sweep to this many MiB instead of filling all free space (for a quick partial check)')

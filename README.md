@@ -146,7 +146,7 @@ rpi-sdbench --dir /Volumes/MYCARD --block-sweep
 # Linux only, opt-in: bypass the page cache outright (O_DIRECT, aligned buffers) for device-level numbers.
 # Where the OS or filesystem refuses it (tmpfs, some FUSE mounts) it falls back to the default cache-bypass
 # hints and says why; the output and the --json `io_mode` / `io_fallback_reason` fields name the mode used
-rpi-sdbench --dir /mnt/mycard --direct
+rpi-sdbench --dir /mnt/mycard --direct    # rpi-sdinfo takes --direct too
 
 # Just a native capacity-fraud sweep of a path, standalone (non-destructive, fills free space)
 rpi-sdverify --dir /Volumes/MYCARD

@@ -20,9 +20,9 @@ line, so they overlap Open and Claimed.
 | [Documentation & release polish (post-0.9)](roadmap/040-documentation-release-polish-post-0-9/README.md) | 2 | 0 | 1 | 0 |
 | [Public-repo hardening (from the 2026-07-30 cold review)](roadmap/050-public-repo-hardening-from-the-2026-07-30-cold/README.md) | 5 | 0 | 2 | 0 |
 | [Floor & doctrine hygiene (to do)](roadmap/060-floor-doctrine-hygiene-to-do/README.md) | 4 | 0 | 3 | 0 |
-| [Smaller cleanups](roadmap/070-smaller-cleanups/README.md) | 1 | 0 | 0 | 0 |
+| [Smaller cleanups](roadmap/070-smaller-cleanups/README.md) | 1 | 0 | 0 | 1 |
 | ✅ [Done before the split](roadmap/990-done-before-the-split/README.md) | 0 | 0 | 0 | 0 |
-| **All sections** | 17 | 0 | 7 | 0 |
+| **All sections** | 17 | 0 | 7 | 1 |
 
 ## Next up (v1.0 blockers)
 
@@ -74,4 +74,4 @@ line, so they overlap Open and Claimed.
 
 *[Narrative](roadmap/070-smaller-cleanups/README.md)*
 
-- [ ] [sdbench: a true O_DIRECT path on Linux.](roadmap/070-smaller-cleanups/010-sdbench-a-true-o-direct-path-on-linux.md)
+- [ ] ⏳ [sdbench: a true O_DIRECT path on Linux.](roadmap/070-smaller-cleanups/010-sdbench-a-true-o-direct-path-on-linux.md)

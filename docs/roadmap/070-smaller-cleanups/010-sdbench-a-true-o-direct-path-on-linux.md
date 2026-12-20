@@ -1,4 +1,4 @@
-- [ ] **`sdbench`: a true O_DIRECT path on Linux.**
+- [ ] ⏳ **`sdbench`: a true O_DIRECT path on Linux.**
       Optional, with aligned buffers, for the most accurate device-level numbers.
       ✅ Latency percentiles (not just the mean) shipped in 0.8. ✅ **Progressively-larger block sizes** shipped as
       `rpi-sdbench --block-sweep` (post-0.9.1): an opt-in sequential-write throughput-vs-block-size curve (4 KiB →
@@ -22,9 +22,9 @@
       `O_DIRECT`, so it ran true `O_DIRECT` IO on the runners' filesystems.
       **Still owed:** a run against an SD card on a Pi, the `010/010` watch.
       Until then the numbers are proven to come from the `O_DIRECT` path, not
-      proven right for an SD card. `rpi-sdinfo` itself does not yet pass
-      `--direct` through to its built-in benchmark: a small follow-up, not
-      started.
+      proven right for an SD card. `rpi-sdinfo --direct` passes it through to
+      the combined tool's benchmark (a follow-up commit the same session, with
+      a smoke test; the JSON carries `benchmark.io_mode`).
       review: owed before the Pi run trusts it — a new IO path in shipped
       code that no hardware has run. Not briefed by this run, because this
       run built it; the next brief-writer can take it.

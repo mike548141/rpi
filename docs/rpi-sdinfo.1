@@ -92,8 +92,7 @@ controller. Non-destructive; off by default. Also available standalone as
 .BR "rpi-sdbench \-\-block-sweep" .
 .TP
 .B \-\-direct
-.RB ( rpi-sdbench
-only.) Linux only. Open the test file with
+Linux only. Open the benchmark's test file with
 .B O_DIRECT
 and do all IO through page-aligned buffers, so the kernel page cache is bypassed and the numbers are the
 device's. Opt-in; by default the benchmark uses cache-bypassing hints instead. If the platform has no
@@ -103,7 +102,8 @@ The IO mode actually used is reported in the output and as
 .B io_mode
 (plus
 .BR io_fallback_reason )
-in the JSON.
+in the JSON. Also available standalone as
+.BR "rpi-sdbench \-\-direct" .
 .TP
 .B \-\-no\-benchmark
 Only gather and print card detail; skip the performance test.

@@ -95,6 +95,23 @@ class SdinfoCli(unittest.TestCase):
     finally:
       shutil.rmtree(tmp, ignore_errors=True)
 
+  def test_direct_reports_io_mode(self):
+    # --direct reaches the combined tool's benchmark. Where O_DIRECT is unavailable (macOS, Windows, tmpfs) it
+    # falls back with a reason; either way the JSON names the mode used. Exit 1 is a legitimate grade outcome
+    # here, as in the block-sweep test above
+    tmp = tempfile.mkdtemp()
+    try:
+      proc = run('sdinfo', ['--json', '--runs', '1', '--size-mb', '1', '--seconds', '0', '--direct', '--dir', tmp])
+      self.assertIn(proc.returncode, (0, 1), proc.stderr)
+      bench = json.loads(proc.stdout)['benchmark']
+      self.assertIn(bench['io_mode'], ('O_DIRECT', 'cache-hints'))
+      if bench['io_mode'] == 'cache-hints':
+        self.assertTrue(bench['io_fallback_reason'])
+      else:
+        self.assertIsNone(bench['io_fallback_reason'])
+    finally:
+      shutil.rmtree(tmp, ignore_errors=True)
+
   def test_db_query_missing_db_is_clean_error(self):
     # --db-query on a path with no database must fail cleanly (exit 2 + a plain message),
     # not throw a traceback.
